@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Bian ❤️</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #0d0d2b, #1a1a40);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding: 20px;
+      color: #ffe6f0;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+    }
+
+    .flowers img, .hello-kitty img, .mate img {
+      height: 100px;
+      margin: 10px;
+    }
+
+    .buttons-love button, .emotions button {
+      background-color: #ffb6c1;
+      border: none;
+      padding: 15px 25px;
+      margin: 10px;
+      border-radius: 20px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .buttons-love button:hover, .emotions button:hover {
+      transform: scale(1.1);
+      background-color: #ff69b4;
+    }
+
+    .thermometer {
+      margin: 30px auto;
+      width: 300px;
+      height: 30px;
+      background-color: #eee;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #ff69b4;
+    }
+
+    .level {
+      height: 100%;
+      background-color: #ff1493;
+      width: 0%;
+      transition: width 0.5s;
+    }
+
+    .hello-kitty, .mate {
+      margin-top: 30px;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 2em;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .surprise-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      color: #000;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px pink;
+      display: none;
+      z-index: 10;
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: url('https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif') repeat;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .calendar {
+      margin-top: 30px;
+      font-size: 1.5em;
+      background-color: #fff0f5;
+      color: #b30059;
+      padding: 10px 20px;
+      border-radius: 15px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body onload="showSurprise()">
+  <div class="stars"></div>
+
+  <div class="surprise-box" id="surpriseBox">
+    <h2>🎁 ¡Sorpresa para vos, Bian! 🎁</h2>
+    <p>Gracias por existir y ser tan hermosa. Que disfrutes esta paginita hecha con amor.</p>
+    <button onclick="closeSurprise()">Entrar 💖</button>
+  </div>
+
+  <div id="mainContent" style="display:none">
+    <h1>💗 Bienvenida Bian 💗</h1>
+
+    <div class="flowers">
+      <img src="https://cdn.pixabay.com/photo/2014/04/10/11/06/rose-320868_960_720.png" alt="Rosa">
+      <img src="https://cdn.pixabay.com/photo/2014/12/21/23/28/tulip-576406_960_720.png" alt="Tulipán">
+    </div>
+
+    <div class="buttons-love">
+      <button onclick="loveMessage('Te amo con el alma 💘')">💌 Te amo</button>
+      <button onclick="loveMessage('Sos todo lo que está bien 💖')">🌟 Sos única</button>
+      <button onclick="loveMessage('Me haces tan feliz 😍')">😻 Mi alegría</button>
+      <button onclick="loveMessage('Gracias por tu ternura 💫')">🌙 Ternura</button>
+      <button onclick="loveMessage('No dejo de pensarte 💭')">🫶 Pensamientos</button>
+    </div>
+
+    <h2>Termómetro del Amor 💕</h2>
+    <div class="thermometer">
+      <div class="level" id="loveLevel"></div>
+    </div>
+
+    <div class="message-box" id="messageBox"></div>
+
+    <div class="emotions">
+      <h3>Tocame cuando...</h3>
+      <button onclick="emotion('estés triste', 'Estoy con vos, siempre 💕')">😢 Estés triste</button>
+      <button onclick="emotion('tengas ganas de reír', 'Recordá nuestras locuras 😆')">😆 Quieras reír</button>
+      <button onclick="emotion('necesites amor', 'Te amo infinito 💗')">💞 Necesites amor</button>
+    </div>
+
+    <div class="hello-kitty">
+      <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Hello_Kitty_character_portrait.png" alt="Hello Kitty">
+    </div>
+
+    <div class="mate">
+      <img src="https://cdn.pixabay.com/photo/2017/10/16/10/47/mate-2850874_1280.png" alt="Matecito">
+    </div>
+
+    <div class="calendar">
+      🗓️ Nuestro primer mes: día 05 ❤️
+    </div>
+
+    <div class="floating-hearts" id="heartsContainer"></div>
+  </div>
+
+  <script>
+    let level = 0;
+
+    function loveMessage(msg) {
+      increaseLove(20);
+      document.getElementById('messageBox').textContent = msg;
+    }
+
+    function increaseLove(amount) {
+      level += amount;
+      if (level > 100) level = 100;
+      document.getElementById('loveLevel').style.width = level + '%';
+      createHeart();
+      if (level === 100) {
+        document.getElementById('messageBox').textContent = '“Si el corazón se aburre de querer, para qué sirve.” - Mario Benedetti';
+      }
+    }
+
+    function emotion(trigger, msg) {
+      alert(`Cuando ${trigger}:
+${msg}`);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.textContent = "💖";
+      document.getElementById("heartsContainer").appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    function showSurprise() {
+      document.getElementById('surpriseBox').style.display = 'block';
+    }
+
+    function closeSurprise() {
+      document.getElementById('surpriseBox').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
